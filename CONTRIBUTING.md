@@ -1,58 +1,65 @@
-# Contributing Guideline
+# Contributing to TensoNent
 
-We love your input! We want to make contributing to this project as easy and transparent as possible, whether it's:
+To report a bug, [open an issue](https://github.com/TensoNent/tensonent/issues/new)
+with a minimal example, the expected and actual output, and your Python and
+NumPy versions.
 
-* Reporting a bug
-* Discussing the current state of the code
-* Submitting a fix
-* Proposing new features
-* Becoming a maintainer
+## Local setup
 
+Fork the project, create a branch from `master`, and work from the repository
+root. Use Python 3.11 or newer.
 
-## We Develop with GitHub
+```sh
+python -m venv .venv
+```
 
-We use github to host code, to track issues and feature requests, as well as accept pull requests.
+Activate the environment with `source .venv/bin/activate` on macOS and Linux
+or `.\.venv\Scripts\Activate.ps1` in Windows PowerShell. Install the project in
+editable mode with the test, documentation and development tools.
 
+```sh
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m pip check
+```
 
+For a test-only environment, use `python -m pip install -e ".[test]"`.
 
-### We use [GitHub Flow](https://guides.github.com/introduction/flow/), so all code changes happen through pull requests:
+## Checks
 
-Pull requests are the best way to propose changes to the codebase. We actively
-welcome your pull requests:
+Add a regression test for bug fixes. Compare the shape and numerical values
+against an independent result. Use exact comparisons for integer arrays and
+an explicit tolerance for floating-point approximations.
 
-1. Fork the repository and create your branch from **master**
-2. If you've added code that should be tested, add tests.
-3. Ensure the test suite passes.
-4. Make sure your code lints.
-5. Submit that pull request.
+```sh
+python -m pytest --cov
+python -m ruff check .
+python -m ruff format --check .
+python -m pylint tensonent tests
+```
 
-**Alternatively, You can use [this tutorial](https://medium.com/@d.kang/git-workflow-for-projects-cheat-sheet-35c3e51fb07c) for more details.**
+The test suite checks line and branch coverage. Use `python -m ruff format .`
+to format changed Python code.
 
+## Documentation and packaging
 
-## Any contributions you make will be under the MIT License
+Run the documentation examples and build the HTML reference. Open
+`docs/build/html/index.html` to review the result.
 
-In short, when you submit code changes, your submissions are understood to be under the same [MIT License](https://opensource.org/licenses/MIT) 
-that covers the project.
+```sh
+python -m sphinx -W -b doctest docs/source docs/build/doctest
+python -m sphinx -W -b html docs/source docs/build/html
+python -m build
+python -m twine check --strict dist/*
+```
 
+The version and dependencies live in `pyproject.toml`. Reinstall the editable
+package after changing its metadata so Sphinx reads the updated version.
+The build produces a source archive and a wheel in `dist/`. CI also tests
+installation of the wheel in a fresh environment.
 
-## Reporting bugs using GitHub Issues
+## Pull requests
 
-We use Github issues to track public bugs. Report a bug by [Opening a new issue](https://github.com/TensoNent/tensonent/issues/new)
-
-### Write bug reports with details and sample code
-
-Great bug reports tend to have:
- * A quick summary and/or background
- * Steps to reproduce:
-    * Be specific
-    * Give sample code if you can
- * What you expected would happen
- * What actually happens
- * Notes (possibly including why you think this might be happening, or stuff you tried that didn't work)
- 
-
-## Use a consistent coding style
-
-For more details, please review [this link](https://www.python.org/dev/peps/pep-0008/).
-
-**Note: Use [PyCharm Professional IDE](https://www.jetbrains.com/pycharm/) if you want to observe most of items above by default.**
+Open a pull request against `master` with a summary and your test results.
+Update examples when the public API changes. Contributions are licensed
+under the [MIT license](LICENSE).

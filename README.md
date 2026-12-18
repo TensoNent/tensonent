@@ -1,64 +1,63 @@
-![](logo.png)
-
-[![Build Status](https://travis-ci.com/TensoNent/tensonent.svg?branch=master)](https://travis-ci.com/TensoNent/tensonent)
-[![CodeFactor](https://www.codefactor.io/repository/github/tensonent/tensonent/badge)](https://www.codefactor.io/repository/github/tensonent/tensonent)
+![TensoNent](https://raw.githubusercontent.com/TensoNent/tensonent/master/logo.png)
 
 # TensoNent
-TensoNent is a python module containing collection of tensor decomposition methods.
 
-Website: [https://github.com/TensoNent](https://github.com/TensoNent)
+[![CI](https://github.com/TensoNent/tensonent/actions/workflows/pythonpackage.yml/badge.svg?branch=master)](https://github.com/TensoNent/tensonent/actions/workflows/pythonpackage.yml)
 
+TensoNent is a Python library for tensor algebra. Its current operation,
+`kronecker`, computes the Kronecker product of two or more operands using NumPy.
 
 ## Installation
 
-Dependencies:
-1. Python >= 3.7
-2. Numpy >= 1.17.4
-3. PyTest >= 5.3.2
-4. PyLint >= 2.4.4
+Use Python 3.11 or newer. To install this revision in a virtual environment,
+run the following commands in a terminal with the environment activated.
 
-If you already have working installations of dependencies, you can install tensonent using **pip**:
-```text
-$ pip install tensonent
+```sh
+git clone https://github.com/TensoNent/tensonent.git
+cd tensonent
+python -m pip install .
 ```
-To update TensoNent to the latest version, add ```--upgrade``` flag to the command above.
 
+NumPy 1.24 or newer is the only runtime dependency. For published releases,
+see [TensoNent on PyPI](https://pypi.org/project/tensonent/).
+
+## Example
+
+```python
+from tensonent.tensor_algebra import kronecker
+
+blocks = kronecker([[1, 0], [0, 1]], [[2, 3]])
+print(blocks.tolist())  # [[2, 3, 0, 0], [0, 0, 2, 3]]
+
+values = kronecker([1, 2], [3, 4], -1)
+print(values.tolist())  # [-3, -4, -6, -8]
+```
+
+The function accepts numeric scalars, arrays, regular nested sequences and
+finite iterators. It combines factors from left to right. Scalar inputs return
+a scalar. Array inputs produce a dense array, so memory use grows with the
+product of the input sizes.
 
 ## Development
 
-We welcome new contributors of all experience level. If you want to contribute to TensoNent,
-be sure to review the [contributing guideline](CONTRIBUTING.md).
+From the repository root, install the development tools and run the tests.
 
-
-### Important links
-
-* Official source code repository: [https://github.com/TensoNent/tensonent](https://github.com/TensoNent/tensonent)
-* Download releases: [https://pypi.org/project/tensonent/](https://pypi.org/project/tensonent/)
-* Issue tracker: [https://github.com/TensoNent/tensonent/issues](https://github.com/TensoNent/tensonent/issues)
-
-
-### Source code
-
-You can check the latest sources with the command below:
-```text
-$ git clone https://github.com/TensoNent/tensonent.git
+```sh
+python -m pip install -r requirements.txt
+python -m pytest --cov
 ```
 
+See the [contributing guide](CONTRIBUTING.md) for environment setup, style
+checks and packaging. The [API guide](docs/source/index.rst) includes examples
+and notes on shapes. Report bugs on the [issue tracker](https://github.com/TensoNent/tensonent/issues).
 
-## Authors
+## Authors and license
 
-* **Milad Sadeghi.DM** - _Initial work_ - [EverLookNeverSee](https://github.com/EverLookNeverSee)
+Created by [Milad Sadeghi.DM](https://github.com/EverLookNeverSee) with
+[contributors](https://github.com/TensoNent/tensonent/graphs/contributors).
+Distributed under the [MIT license](LICENSE).
 
-See also the list of [contributors](https://github.com/TensoNent/tensonent/graphs/contributors) who participated in this project.
+## Contact
 
-
-## License
-
-This project is licensed under the [MIT License](https://choosealicense.com/licenses/mit/) - see the [LICENSE](LICENSE)
-file for details.
-
-
-## Communication
-
-* Email address: [TensoNent@Gmail.com](mailto:TensoNent@Gmail.com)
-* Telegram group: [https://t.me/TensoNent](https://t.me/TensoNent)
+- [Email](mailto:TensoNent@Gmail.com)
+- [Telegram](https://t.me/TensoNent)

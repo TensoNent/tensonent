@@ -1,0 +1,4 @@
+include CONTRIBUTING.md requirements.txt logo.png
+include docs/Makefile docs/make.bat
+recursive-include docs/source *.py *.rst
+recursive-include tests *.py

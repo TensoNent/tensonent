@@ -1,26 +1,33 @@
-"""
-    kronecker product
+"""Kronecker products of two or more operands."""
 
-    Author: Milad Sadeghi.DM
-"""
+from collections.abc import Iterator
 
-from typing import Union, Iterable
-from numpy import kron, ndarray
+import numpy as np
+from numpy.typing import ArrayLike
+
+Operand = ArrayLike | Iterator[ArrayLike]
 
 
-def kronecker(p_1: Union[ndarray, Iterable, float, int],
-              p_2: Union[ndarray, Iterable, float, int],
-              *args: Union[ndarray, Iterable, float, int]) -> ndarray:
+def _as_operand(value: Operand) -> ArrayLike:
+    """Materialize one-shot iterators that NumPy would treat as object scalars."""
+    return tuple(value) if isinstance(value, Iterator) else value
+
+
+def kronecker(p_1: Operand, p_2: Operand, *args: Operand) -> np.ndarray | np.generic:
+    """Return the Kronecker product in the order the operands are given.
+
+    Each operand can be a numeric scalar, an array-like object, or a finite
+    iterator of values. Iterators are consumed once. Additional operands are
+    combined from left to right using `numpy.kron`.
+
+    The result is a NumPy scalar for scalar inputs and an array otherwise.
+    NumPy aligns shapes by prepending axes of size one to lower-rank inputs,
+    then multiplies the sizes along each axis.
+
+    >>> kronecker([1, 2], [3, 4], -1).tolist()
+    [-3, -4, -6, -8]
     """
-    Kronecker Product for series of tensors, matrices , vectors or scalars
-
-    :param p_1: ndarray, iterable, int, float
-    :param p_2: ndarray, iterable, int, float
-    :param args: optional or ndarray, iterable, int, float
-    :return: ndarray
-    """
-    res = kron(p_1, p_2)
-    if args:
-        for item in args:
-            res = kron(res, item)
-    return res
+    result = np.kron(_as_operand(p_1), _as_operand(p_2))
+    for operand in args:
+        result = np.kron(result, _as_operand(operand))
+    return result

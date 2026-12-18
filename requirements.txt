@@ -1,3 +1,2 @@
-numpy
-pytest
-pylint
+# Full development environment. Runtime dependencies are in pyproject.toml.
+-e .[test,docs,dev]
