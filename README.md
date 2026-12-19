@@ -4,8 +4,9 @@
 
 [![CI](https://github.com/TensoNent/tensonent/actions/workflows/pythonpackage.yml/badge.svg?branch=master)](https://github.com/TensoNent/tensonent/actions/workflows/pythonpackage.yml)
 
-TensoNent is a Python library for tensor algebra. Its current operation,
-`kronecker`, computes the Kronecker product of two or more operands using NumPy.
+TensoNent is a NumPy library for dense tensor algebra and decomposition.
+It fits CP, PARAFAC2, Tucker, block-term, tensor train, tensor ring and
+t-SVD models. It also recovers missing entries and separates sparse errors.
 
 ## Installation
 
@@ -30,7 +31,7 @@ cd tensonent
 python -m pip install .
 ```
 
-## Example
+## Tensor algebra
 
 ```python
 from tensonent.tensor_algebra import kronecker
@@ -46,6 +47,50 @@ The function accepts numeric scalars, arrays, regular nested sequences and
 finite iterators. It combines factors from left to right. Scalar inputs return
 a scalar. Array inputs produce a dense array, so memory use grows with the
 product of the input sizes.
+
+The [algebra guide](docs/source/index.rst) covers Khatri-Rao and Hadamard
+products, sampling, MTTKRP, inner and outer products, contractions and
+mode products. Modes are zero-based and support negative indices.
+Unfolding keeps the other axes in C order.
+
+## Tensor decomposition
+
+Fit a rank-one CP model and check the reconstruction error.
+
+```python
+import numpy as np
+
+from tensonent.decomposition import cp_als, cp_to_tensor
+from tensonent.tensor_algebra import tensor_norm
+
+x = np.einsum("i,j,k->ijk", [1, 2], [3, 4, 5], [2, -1])
+weights, factors = cp_als(x, rank=1)
+estimate = cp_to_tensor(weights, factors)
+assert tensor_norm(x - estimate) / tensor_norm(x) < 1e-10
+```
+
+| Model | Fit | Reconstruct |
+| --- | --- | --- |
+| CP with alternating least squares | `cp_als(x, rank)` | `cp_to_tensor(weights, factors)` |
+| Nonnegative CP | `nonnegative_cp` (HALS) or `nonnegative_cp_mu` | `cp_to_tensor(weights, factors)` |
+| Greedy or symmetric CP | `cp_power` or `symmetric_cp` | `cp_to_tensor(weights, factors)` |
+| Sampled, constrained or incomplete CP | `randomized_cp`, `constrained_cp` or `masked_cp` | `cp_to_tensor(weights, factors)` |
+| Unequal matrix heights | `parafac2(slices, rank)` | `parafac2_to_slices(factors, projections)` |
+| Higher-order SVD | `hosvd` or `st_hosvd` | `tucker_to_tensor(core, factors)` |
+| Tucker with orthogonal iteration | `tucker(x, rank)` or `hooi(x, rank)` | `tucker_to_tensor(core, factors)` |
+| Selected axes | `partial_tucker(x, rank, modes)` | `partial_tucker_to_tensor(core, factors, modes)` |
+| Nonnegative Tucker | `nonnegative_tucker(x, rank)` | `tucker_to_tensor(core, factors)` |
+| Hierarchical Tucker | `hierarchical_tucker(x, rank)` | `ht_to_tensor(tree)` |
+| Sum of Tucker blocks | `block_term(x, ranks)` | `block_term_to_tensor(terms)` |
+| Tensor train | `tensor_train(x, rank)` | `tt_to_tensor(cores)` |
+| Tensor train matrix | `tensor_train_matrix(x, rows, cols, rank)` | `tt_matrix_to_matrix(cores)` |
+| Tensor ring | `tensor_ring` or `tensor_ring_als` | `tr_to_tensor(cores)` |
+| Circular convolution along tubes | `t_svd(x, rank)` | `t_svd_to_tensor(u, s, vh)` |
+
+Use the [decomposition guide](docs/source/decomposition.rst) to choose ranks
+and interpret approximation errors. The [extended examples](docs/source/models.rst)
+cover the additional models, arithmetic on compressed trains, low-rank
+completion and robust PCA.
 
 ## Development
 
