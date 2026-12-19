@@ -4,6 +4,11 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      upload-distributions:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -51,21 +56,22 @@ jobs:
       - run: python -m pip check
       - run: python -m ruff check .
       - run: python -m ruff format --check .
-      - run: python -m pylint tensonent tests
+      - run: python -m pylint tensonent tests tools/check_dist.py
       - run: python -m sphinx -W -b doctest docs/source docs/build/doctest
       - run: python -m sphinx -W -b html docs/source docs/build/html
       - run: python -m build
       - run: python -m twine check --strict dist/*
-      - name: Verify the wheel installs its runtime dependencies
+      - name: Verify both distributions in clean environments
         run: |
-          python -m venv "$RUNNER_TEMP/smoke"
-          source "$RUNNER_TEMP/smoke/bin/activate"
-          python -m pip install dist/*.whl
-          python -m pip check
-          python -I - <<'PY'
-          from tensonent.tensor_algebra import kronecker
-          assert kronecker([1, 2], [3, 4]).tolist() == [3, 4, 6, 8]
-          PY
+          python tools/check_dist.py
+      - name: Save the verified wheel and source archive
+        if: inputs.upload-distributions
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: python-distributions
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
 
   # Mergify requires this single check for the entire matrix and package build.
   ci:

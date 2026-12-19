@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    # Keep compatible lower bounds for users of the library.
+    versioning-strategy: increase-if-necessary
+    groups:
+      python-tools:
+        patterns: ["build", "pylint", "pytest", "pytest-cov", "ruff", "sphinx", "twine"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        update-types: [minor, patch]
