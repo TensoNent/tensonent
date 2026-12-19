@@ -1,4 +1,5 @@
-include CONTRIBUTING.md requirements.txt logo.png
+include CHANGELOG.md CONTRIBUTING.md requirements.txt logo.png
 include docs/Makefile docs/make.bat
 recursive-include docs/source *.py *.rst
 recursive-include tests *.py
+include tools/check_dist.py

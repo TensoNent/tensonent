@@ -9,17 +9,26 @@ TensoNent is a Python library for tensor algebra. Its current operation,
 
 ## Installation
 
-Use Python 3.11 or newer. To install this revision in a virtual environment,
-run the following commands in a terminal with the environment activated.
+TensoNent 0.2.0 requires Python 3.11 or newer and installs NumPy 1.24 or newer
+as its only runtime dependency. See the [changelog](https://github.com/TensoNent/tensonent/blob/master/CHANGELOG.md)
+for compatibility notes.
+
+To install the latest [published version](https://pypi.org/project/tensonent/)
+in an active virtual environment, run the following command.
+
+```sh
+python -m pip install tensonent
+```
+
+If you install 0.1.3, install NumPy separately with `python -m pip install numpy`.
+
+To try the development version, install the repository checkout.
 
 ```sh
 git clone https://github.com/TensoNent/tensonent.git
 cd tensonent
 python -m pip install .
 ```
-
-NumPy 1.24 or newer is the only runtime dependency. For published releases,
-see [TensoNent on PyPI](https://pypi.org/project/tensonent/).
 
 ## Example
 
@@ -47,15 +56,15 @@ python -m pip install -r requirements.txt
 python -m pytest --cov
 ```
 
-See the [contributing guide](CONTRIBUTING.md) for environment setup, style
-checks and packaging. The [API guide](docs/source/index.rst) includes examples
+See the [contributing guide](https://github.com/TensoNent/tensonent/blob/master/CONTRIBUTING.md) for environment setup, style
+checks and packaging. The [API guide](https://github.com/TensoNent/tensonent/blob/master/docs/source/index.rst) includes examples
 and notes on shapes. Report bugs on the [issue tracker](https://github.com/TensoNent/tensonent/issues).
 
 ## Authors and license
 
 Created by [Milad Sadeghi.DM](https://github.com/EverLookNeverSee) with
 [contributors](https://github.com/TensoNent/tensonent/graphs/contributors).
-Distributed under the [MIT license](LICENSE).
+Distributed under the [MIT license](https://github.com/TensoNent/tensonent/blob/master/LICENSE).
 
 ## Contact
 
